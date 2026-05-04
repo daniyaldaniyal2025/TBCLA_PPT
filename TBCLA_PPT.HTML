@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TBCLA Professional Presentation</title>
+    <style>
+        /* --- CORE RESET --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            perspective: 1000px;
+        }
+
+        /* --- GALAXY BACKGROUND --- */
+        .galaxy {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+            z-index: -2;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: starMove 60s linear infinite;
+        }
+
+        @keyframes starMove {
+            from { transform: translateY(0); }
+            to { transform: translateY(-550px); }
+        }
+
+        /* --- THEME COLORS --- */
+        :root {
+            --primary: #00f2ff; /* Cyan */
+            --accent: #ff0055; /* Neon Red */
+            --success: #00ff88; /* Neon Green */
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        /* --- SLIDE STYLES --- */
+        .slides-container { width: 100%; height: 100%; position: relative; }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1.1) translateZ(-50px);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 80px;
+            justify-content: center;
+            align-items: center;
+            filter: blur(5px);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateZ(0);
+            z-index: 10;
+            filter: blur(0);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2 { text-transform: uppercase; letter-spacing: 3px; text-align: center; }
+        
+        .main-title {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.3));
+            margin-bottom: 20px;
+        }
+
+        .header {
+            position: absolute;
+            top: 40px; left: 50px; right: 50px;
+            display: flex; justify-content: space-between; align-items: flex-end;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+            z-index: 20;
+        }
+        .header h2 { font-size: 2.2rem; color: var(--primary); margin: 0; text-shadow: 0 0 10px var(--primary); }
+        .header span { font-size: 1rem; color: #888; font-weight: bold; }
+
+        /* --- GLASS CARDS --- */
+        .glass-box {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+        .glass-box:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+        /* --- LAYOUTS --- */
+        .content-grid {
+            display: grid; gap: 30px; width: 100%; max-width: 1200px;
+            margin-top: 60px;
+        }
+
+        /* --- 4 COL TEAM --- */
+        .team-grid { grid-template-columns: repeat(4, 1fr); }
+        .team-card { text-align: center; padding: 25px; }
+        .role { color: var(--primary); font-size: 0.8rem; letter-spacing: 1px; margin-top: 10px; display: block; }
+
+        /* --- 2 COL SPLIT --- */
+        .split-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+        
+        /* --- LIST STYLES --- */
+        .feature-list div {
+            margin-bottom: 20px; font-size: 1.3rem; display: flex; align-items: center;
+        }
+        .icon { font-size: 2rem; margin-right: 20px; filter: drop-shadow(0 0 5px currentColor); }
+
+        /* --- CODE BLOCK --- */
+        .code-block {
+            background: #0d0d0d; border-radius: 10px; padding: 20px;
+            font-family: 'Consolas', monospace; color: #a9b7c6;
+            border-left: 4px solid var(--success); font-size: 1rem;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+        .key { color: #cc7832; } .str { color: #6a8759; } .num { color: #6897bb; }
+
+        /* --- MOCKUP --- */
+        .mockup {
+            background: #1e1e1e; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6); border: 1px solid #333;
+            height: 350px; display: flex; flex-direction: column;
+        }
+        .mockup-header { background: #252526; padding: 10px; display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: #444; }
+        .mockup-content { padding: 20px; flex: 1; color: #ddd; }
+
+        /* --- NAVIGATION --- */
+        .controls { position: fixed; bottom: 30px; right: 40px; display: flex; gap: 20px; z-index: 100; }
+        .btn {
+            background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--border);
+            width: 60px; height: 60px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+            transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+        }
+        .btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 20px var(--primary); }
+
+        /* --- PRINT MEDIA QUERY (For PDF/Printing) --- */
+        @media print {
+            body { overflow: visible; height: auto; background: white; color: black; }
+            .galaxy, .stars, .controls { display: none; }
+            .slides-container { display: block; }
+            .slide { 
+                position: relative; opacity: 1; visibility: visible; 
+                transform: none; page-break-after: always; 
+                height: 100vh; filter: none; background: white; color: black;
+            }
+            .main-title { color: black; -webkit-text-fill-color: black; }
+            .header h2, .role, .icon { color: #000; text-shadow: none; }
+            .glass-box { border: 1px solid #000; box-shadow: none; color: black; background: #f0f0f0; }
+            h1, h2, h3, p, span { color: black !important; text-shadow: none !important; }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .slide { padding: 20px; display: block; overflow-y: auto; }
+            .header { position: relative; top: 0; left: 0; width: 100%; margin-bottom: 20px; flex-direction: column; align-items: flex-start; }
+            .content-grid { display: flex; flex-direction: column; margin-top: 0; }
+            .main-title { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="galaxy"></div>
+<div class="stars"></div>
+
+<div class="slides-container" id="container">
+
+    <!-- ================================================================= -->
+    <!--                           SLIDE 1: TITLE                          -->
+    <!-- ================================================================= -->
+    <div class="slide active">
+        <div style="font-size: 5rem; margin-bottom: 20px; animation: float 3s ease-in-out infinite;">🏏</div>
+        <h1 class="main-title">TBCLA</h1>
+        <h3 style="color: var(--primary); font-weight: 300; letter-spacing: 5px; margin-bottom: 40px;">Tennis Ball Cricket League Association</h3>
+        <div class="glass-box" style="padding: 15px 40px; border-radius: 50px; background: rgba(0, 242, 255, 0.1); border: 1px solid var(--primary);">
+            MERN STACK PROJECT
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                        SLIDE 2: INTRODUCTION                      -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>INTRODUCTION</h2><span>THE VISION</span></div>
+        <div class="content-grid split-grid">
+            <div style="padding-right: 40px;">
+                <h1 style="text-align: left; color: #fff; margin-bottom: 20px;">DIGITIZING LOCAL CRICKET</h1>
+                <p style="font-size: 1.3rem; line-height: 1.6; color: #ccc;">
+                    TBCLA is a revolutionary web platform designed for the <strong>Lucknow & Barabanki</strong> region.
+                    <br><br>
+                    Traditionally, tournament management relied on manual paperwork, leading to errors and lack of transparency. We have replaced this with a centralized, automated digital system.
+                </p>
+            </div>
+            <div class="glass-box" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 300px;">
+                <div style="font-size: 6rem; margin-bottom: 20px;">🌐</div>
+                <h3 style="color: var(--primary);">Centralized Platform</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                        SLIDE 3: OBJECTIVES                        -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>OBJECTIVES</h2><span>CORE GOALS</span></div>
+        <div class="content-grid team-grid">
+            <div class="glass-box team-card">
+                <div style="font-size: 3rem; margin-bottom: 15px;">📄</div>
+                <h3>Paperless</h3>
+                <p style="color: #aaa; margin-top: 10px;">Eliminating manual forms.</p>
+            </div>
+            <div class="glass-box team-card">
+                <div style="font-size: 3rem; margin-bottom: 15px;">👁️</div>
+                <h3>Transparency</h3>
+                <p style="color: #aaa; margin-top: 10px;">Visible rules & status.</p>
+            </div>
+            <div class="glass-box team-card">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🚀</div>
+                <h3>Efficiency</h3>
+                <p style="color: #aaa; margin-top: 10px;">Fast approvals.</p>
+            </div>
+            <div class="glass-box team-card">
+                <div style="font-size: 3rem; margin-bottom: 15px;">📱</div>
+                <h3>Accessibility</h3>
+                <p style="color: #aaa; margin-top: 10px;">Mobile-first design.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                        SLIDE 4: TECH STACK                        -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>TECH STACK</h2><span>MERN ARCHITECTURE</span></div>
+        <div class="content-grid split-grid">
+            <div class="glass-box" style="padding: 40px;">
+                <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                    <span style="font-size: 2.5rem; margin-right: 20px;">⚛️</span>
+                    <div><h3 style="text-align:left; color: var(--primary);">React.js</h3><small>Frontend SPA</small></div>
+                </div>
+                <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                    <span style="font-size: 2.5rem; margin-right: 20px;">🟢</span>
+                    <div><h3 style="text-align:left; color: var(--success);">Node.js</h3><small>Runtime Environment</small></div>
+                </div>
+            </div>
+            <div class="glass-box" style="padding: 40px;">
+                <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                    <span style="font-size: 2.5rem; margin-right: 20px;">🚂</span>
+                    <div><h3 style="text-align:left; color: #fff;">Express.js</h3><small>Backend API</small></div>
+                </div>
+                <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                    <span style="font-size: 2.5rem; margin-right: 20px;">🍃</span>
+                    <div><h3 style="text-align:left; color: var(--success);">MongoDB</h3><small>NoSQL Database</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                        SLIDE 5: ARCHITECTURE                      -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>ARCHITECTURE</h2><span>DATA FLOW</span></div>
+        <div class="content-grid" style="grid-template-columns: 1fr 1fr 1fr; text-align: center; align-items: center;">
+            <div class="glass-box">
+                <div style="font-size: 4rem;">💻</div>
+                <h3 style="color: var(--primary); margin-top: 15px;">Client</h3>
+                <p style="color: #888;">React Frontend</p>
+            </div>
+            <div>
+                <div style="font-size: 2rem; color: #888;">⇄ JSON API ⇄</div>
+            </div>
+            <div class="glass-box">
+                <div style="font-size: 4rem;">⚙️</div>
+                <h3 style="color: var(--success); margin-top: 15px;">Server</h3>
+                <p style="color: #888;">Node + Database</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                     SLIDE 6: DATABASE SCHEMA                      -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>DATABASE</h2><span>JSON SCHEMA</span></div>
+        <div class="content-grid split-grid">
+            <div class="code-block">
+<span class="key">"teamName"</span>: <span class="str">"Tanda Titans"</span>,<br>
+<span class="key">"captain"</span>: <span class="str">"Arham"</span>,<br>
+<span class="key">"contact"</span>: <span class="num">9876543210</span>,<br>
+<span class="key">"players"</span>: [<span class="str">"P1"</span>, <span class="str">"P2"</span>, <span class="str">"P3"</span>],<br>
+<span class="key">"status"</span>: <span class="str">"Pending"</span>,<br>
+<span class="key">"isFeePaid"</span>: <span class="key">false</span>
+            </div>
+            <div style="padding-left: 30px;">
+                <h3 style="text-align: left; color: var(--success); margin-bottom: 20px;">Flexible Data Model</h3>
+                <p style="font-size: 1.2rem; color: #ccc;">
+                    We utilize MongoDB's document structure to store complex team data including arrays for player lists and boolean flags for fee status.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                       SLIDE 7: FEATURES                           -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>FEATURES</h2><span>KEY MODULES</span></div>
+        <div class="content-grid split-grid">
+            <div class="feature-list">
+                <h3 style="text-align: left; margin-bottom: 20px; color: var(--primary);">User Module</h3>
+                <div><span class="icon">📝</span> Dynamic Registration Form</div>
+                <div><span class="icon">📜</span> Digital Rulebook</div>
+                <div><span class="icon">🔍</span> Real-time Status Check</div>
+            </div>
+            <div class="feature-list">
+                <h3 style="text-align: left; margin-bottom: 20px; color: var(--accent);">Admin Panel</h3>
+                <div><span class="icon">🔒</span> Secure JWT Login</div>
+                <div><span class="icon">📊</span> Request Dashboard</div>
+                <div><span class="icon">✅</span> Approve/Reject Actions</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                       SLIDE 8: CHALLENGES                         -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>CHALLENGES</h2><span>SOLUTIONS</span></div>
+        <div class="content-grid split-grid">
+            <div class="glass-box" style="border-left: 5px solid var(--accent);">
+                <h3 style="text-align: left; color: var(--accent);">🛑 CORS Error</h3>
+                <p style="color: #aaa; margin-top: 10px;">
+                    React (3000) couldn't talk to Node (5000).<br><br>
+                    <strong>Solution:</strong> Configured CORS middleware to allow cross-origin requests.
+                </p>
+            </div>
+            <div class="glass-box" style="border-left: 5px solid var(--accent);">
+                <h3 style="text-align: left; color: var(--accent);">🔐 Security</h3>
+                <p style="color: #aaa; margin-top: 10px;">
+                    Admin route was accessible to everyone.<br><br>
+                    <strong>Solution:</strong> Implemented Protected Routes using JWT Bearer Tokens.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                      SLIDE 9: FUTURE SCOPE                        -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>ROADMAP 2.0</h2><span>FUTURE UPGRADES</span></div>
+        <div class="content-grid team-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="glass-box" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">📡</div>
+                <h3 style="color: var(--primary);">Live Scoring</h3>
+                <p style="color: #888;">Socket.io integration.</p>
+            </div>
+            <div class="glass-box" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">💳</div>
+                <h3 style="color: var(--primary);">Payment</h3>
+                <p style="color: #888;">Razorpay Gateway.</p>
+            </div>
+            <div class="glass-box" style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">📊</div>
+                <h3 style="color: var(--primary);">Analytics</h3>
+                <p style="color: #888;">Player Stats & Rankings.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                       SLIDE 10: CONCLUSION                        -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>CONCLUSION</h2><span>FINAL THOUGHTS</span></div>
+        <div class="content-grid">
+            <div class="glass-box" style="text-align: center; padding: 50px;">
+                <div style="font-size: 4rem; margin-bottom: 20px;">🏁</div>
+                <p style="font-size: 1.5rem; line-height: 1.6; max-width: 800px; margin: 0 auto; color: #ddd;">
+                    The TBCLA project successfully demonstrates the power of <strong>Full Stack Development</strong>. 
+                    <br><br>
+                    By moving the league online, we have saved time, reduced errors, and created a transparent ecosystem for the cricket community of Ambedkar Nagar.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!--                          SLIDE 11: TEAM                           -->
+    <!-- ================================================================= -->
+    <div class="slide">
+        <div class="header"><h2>THE TEAM</h2><span>DEVELOPERS</span></div>
+        <div class="content-grid team-grid">
+            <div class="glass-box team-card">
+                <div style="font-size: 3rem; margin-bottom: 10px;">👨‍💻</div>
+                <h3>Mohd Arham</h3>
+                <span class="role">Lead & Full Stack</span>
+            </div>
+            <div class="glass-box team-card">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🎨</div>
+                <h3>Daniyal</h3>
+                <span class="role">Frontend Dev</span>
+            </div>
+            <div class="glass-box team-card">
+                <div style="font-size: 3rem; margin-bottom: 10px;">⚙️</div>
+                <h3>Raj Guru</h3>
+                <span class="role">Backend Dev</span>
+            </div>
+            <div class="glass-box team-card">
+                <div style="font-size: 3rem; margin-bottom: 10px;">📝</div>
+                <h3>Anushka</h3>
+                <span class="role">Doc & Design</span>
+            </div>
+        </div>
+        <h1 style="margin-top: 50px; color: var(--primary);">THANK YOU</h1>
+    </div>
+
+</div>
+
+<!-- Navigation Controls -->
+<div class="controls">
+    <button class="btn" onclick="prevSlide()">❮</button>
+    <button class="btn" onclick="nextSlide()">❯</button>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(n) {
+        slides.forEach(s => s.classList.remove('active'));
+        slides[n].classList.add('active');
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Touch Support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const container = document.getElementById('container');
+
+    container.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    container.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        if (touchEndX < touchStartX - 50) nextSlide();
+        if (touchEndX > touchStartX + 50) prevSlide();
+    });
+</script>
+
+</body>
+</html>
